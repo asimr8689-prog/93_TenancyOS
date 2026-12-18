@@ -1,0 +1,14 @@
+# Local PostgreSQL only; the API runs with cargo.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tenancy
+      POSTGRES_PASSWORD: tenancy
+      POSTGRES_DB: tenancyos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
